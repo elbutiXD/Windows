@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Windows XP Web Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onclick="initAudio()">
+
+  <!-- Pantalla de carga -->
+  <div id="boot">
+    <div class="xp-logo">Microsoft Windows <span>XP</span></div>
+    <div class="loader"><div class="bar"></div></div>
+  </div>
+
+  <!-- Escritorio -->
+  <div id="desktop" onclick="closeStart()">
+    <div class="icon" onclick="openWin('ie')"><div class="icon-box">🌐</div><div>Internet Explorer</div></div>
+    <div class="icon" onclick="openWin('mine'); initMines()"><div class="icon-box">💣</div><div>Buscaminas</div></div>
+    <div class="icon" onclick="openWin('notepad')"><div class="icon-box">📝</div><div>Bloc de notas</div></div>
+    <div class="icon" onclick="openWin('paint')"><div class="icon-box">🎨</div><div>Paint</div></div>
+    <div class="icon" onclick="openWin('pc')"><div class="icon-box">💻</div><div>Mi PC</div></div>
+  </div>
+
+  <!-- Internet Explorer -->
+  <div class="window" id="win-ie" style="width: 380px;">
+    <div class="title-bar" onmousedown="drag(event, 'win-ie')" ontouchstart="drag(event, 'win-ie')">
+      <span>Internet Explorer</span>
+      <button class="close-btn" onclick="closeWin('ie')">X</button>
+    </div>
+    <div class="win-body">
+      <div class="ie-bar">
+        <input type="text" id="ie-url" value="https://wikipedia.org" placeholder="Escribe una URL...">
+        <button onclick="goIE()">Ir</button>
+      </div>
+      <iframe id="ie-frame" src="https://wikipedia.org"></iframe>
+    </div>
+  </div>
+
+  <!-- Buscaminas -->
+  <div class="window" id="win-mine">
+    <div class="title-bar" onmousedown="drag(event, 'win-mine')" ontouchstart="drag(event, 'win-mine')">
+      <span>Buscaminas</span>
+      <button class="close-btn" onclick="closeWin('mine')">X</button>
+    </div>
+    <div class="win-body" style="align-items: center;">
+      <button onclick="initMines()" style="padding: 4px 10px;">🙂 Reiniciar</button>
+      <div id="mine-grid"></div>
+    </div>
+  </div>
+
+  <!-- Bloc de notas -->
+  <div class="window" id="win-notepad">
+    <div class="title-bar" onmousedown="drag(event, 'win-notepad')" ontouchstart="drag(event, 'win-notepad')">
+      <span>Sin título - Bloc de notas</span>
+      <button class="close-btn" onclick="closeWin('notepad')">X</button>
+    </div>
+    <div class="win-body"><textarea placeholder="Escribe tus notas aquí..."></textarea></div>
+  </div>
+
+  <!-- Paint -->
+  <div class="window" id="win-paint">
+    <div class="title-bar" onmousedown="drag(event, 'win-paint')" ontouchstart="drag(event, 'win-paint')">
+      <span>dibujo - Paint</span>
+      <button class="close-btn" onclick="closeWin('paint')">X</button>
+    </div>
+    <div class="win-body">
+      <canvas id="canvas" width="310" height="170"></canvas>
+      <button onclick="clearCanvas()">Limpiar lienzo</button>
+    </div>
+  </div>
+
+  <!-- Mi PC -->
+  <div class="window" id="win-pc">
+    <div class="title-bar" onmousedown="drag(event, 'win-pc')" ontouchstart="drag(event, 'win-pc')">
+      <span>Mi PC</span>
+      <button class="close-btn" onclick="closeWin('pc')">X</button>
+    </div>
+    <div class="win-body" style="font-size: 13px;">
+      <div>💾 <b>Disco local (C:)</b> - 14.2 GB libres</div>
+      <div>💿 <b>Unidad de CD (D:)</b> - Vacía</div>
+      <div>⚙️ <b>Sistema:</b> Windows XP Web Edition</div>
+    </div>
+  </div>
+
+  <!-- Menú Inicio -->
+  <div id="start-menu">
+    <div class="start-header">👤 Administrador</div>
+    <div class="start-item" onclick="openWin('ie'); closeStart()">🌐 Internet Explorer</div>
+    <div class="start-item" onclick="openWin('mine'); initMines(); closeStart()">💣 Buscaminas</div>
+    <div class="start-item" onclick="openWin('notepad'); closeStart()">📝 Bloc de notas</div>
+    <div class="start-item" onclick="openWin('paint'); closeStart()">🎨 Paint</div>
+    <div class="start-footer">
+      <button class="off-btn" onclick="playSound(300, 150); setTimeout(()=>location.reload(), 400)">Apagar equipo</button>
+    </div>
+  </div>
+
+  <!-- Barra de tareas -->
+  <div id="taskbar">
+    <button id="start-btn" onclick="toggleStart(); playSound(600, 800)">inicio</button>
+    <div id="clock">12:00 PM</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
